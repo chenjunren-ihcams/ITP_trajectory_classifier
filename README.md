@@ -22,7 +22,7 @@ Not applicable.
 
 Desensitized data consist of `encoded.csv` (subjects' baseline data) and `patients.zip` (daily values of 26 hematological parameters of subjects).
 
-Extract `./mock-up-data/patients.zip` to the `./mock-up-data/patients/`.
+Extract `./mock_up_data/patients.zip` to the `./mock_up_data/patients/`.
 
 Set `root` on line 342 of `ITP_trajectory_classifier.R` to the absolute path of the `mock-up-data` folder under your project directory.
 
