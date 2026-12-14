@@ -2,7 +2,7 @@ README
 
 # ITP_trajectory_classifier
 
-This project is the implementation of daGOAT model-defined trinary classification presented in "**Early CBC dynamics predict platelet-recovery trajectories in hospitalized primary immune thrombocytopenia**".
+This project is the implementation of the three machine-learning-predicted classes presented in "**Early CBC dynamics predict platelet-recovery trajectories in hospitalized primary immune thrombocytopenia**".
 
 ## 1. SYSTEM REQUIREMENTS
 
@@ -20,13 +20,13 @@ Not applicable.
 
 ## 3. INSTRUCTIONS
 
-Desensitized data consist of `encoded.csv` (subjects' baseline data) and `patients.zip` (daily values of 26 hematological parameters of subjects).
+Mock data consist of `encoded.csv` (subjects' baseline CBC covariates) and `patients.zip` (follow-up CBC covariates of subjects).
 
 Extract `./mock_up_data/patients.zip` to the `./mock_up_data/patients/`.
 
-Set `root` on line 342 of `ITP_trajectory_classifier.R` to the absolute path of the `mock-up-data` folder under your project directory.
+Set `root` on line 342 of `ITP_trajectory_classifier.R` to the absolute path of the `mock_up_data` folder under your project directory.
 
 Run ` ITP_trajectory_classifier.R`.
 
-daGOAT model-defined trinary classification will be stored in the data.frame `dt_training_set` and `dt_validation_set` and can be accessed using `dt_training_set$class` and `dt_validation_set$class`.
+The machine-learning-predicted classes will be stored in the data.frame `dt_training_set` and `dt_validation_set` and can be accessed using `dt_training_set$class` and `dt_validation_set$class`.
 
