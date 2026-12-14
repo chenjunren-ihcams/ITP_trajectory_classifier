@@ -417,7 +417,7 @@ nonevent.ids <- df$ID[df$event == 0]
 event.idx <- na.omit(match(event.ids, ids))
 nonevent.idx <- setdiff(1:length(ids), event.idx)
 
-test.idx <- (1:length(ids))[df$fold == 'Holdout2']
+test.idx <- (1:length(ids))[df$fold == 'validation']
 train.event.idx <- setdiff(event.idx, test.idx)
 train.nonevent.idx <- setdiff(nonevent.idx, test.idx)
 train.idx <- c(train.event.idx, train.nonevent.idx)
@@ -541,8 +541,6 @@ if(!dir.exists(out_root)) {
 write.csv(eva.odds, paste(out_root, 'CV_Pre', pre.window.size, '_Odds.csv', sep=""))
 #class#############################################################################
 
-encoded.data[encoded.data$fold == 'Holdout2', 'fold'] <- 9
-
 df.cv <- read.csv(paste0(daGOAT.root, "CV_odds/CV_Pre", pre.window.size, "_Odds.csv"), check.names = FALSE)
 df.cv <- df.cv[, -1]
 rownames(df.cv) <- paste("day", seq(-14, end.t), sep = "_")
@@ -640,7 +638,7 @@ ggsurvplot(survfit(Surv(response_time, response) ~ class,
            title = paste0("Training cohort \nearly (day-3) platelet-count increasers"),
            ylab = "Cumulative incidence of response (× 100%)", xlab = "Days after admission",
            risk.table = TRUE, fun = "event", xlim = c(0, 30), break.time.by = 5, ylim = c(0, 1),
-           censor =FALSE, palette = c('red', "cyan", "blue"),
+           censor =FALSE, palette = c("cyan", "blue"),
            conf.int = FALSE,    cumcensor = FALSE)
 
 
@@ -661,7 +659,7 @@ ggsurvplot(survfit(Surv(response_time, response) ~ class,
            title = paste0("Training cohort \nnon-early platelet-count increasers"),
            ylab = "Cumulative incidence of response (× 100%)", xlab = "Days after admission",
            risk.table = TRUE, fun = "event", xlim = c(0, 30), break.time.by = 5, ylim = c(0, 1),
-           censor =FALSE, palette = c("red", "cyan", "blue"),
+           censor =FALSE, palette = c("red", "cyan"),
            conf.int = FALSE,    cumcensor = FALSE)
 
 
@@ -708,7 +706,7 @@ ggsurvplot(survfit(Surv(response_time, response) ~ class,
            title = paste0("Validation cohort \nearly (day-3) platelet-count increasers"),
            ylab = "Cumulative incidence of response (× 100%)", xlab = "Days after admission",
            risk.table = TRUE, fun = "event", xlim = c(0, 30), break.time.by = 5, ylim = c(0, 1),
-           censor =FALSE, palette = c('red', "cyan", "blue"),
+           censor =FALSE, palette = c("cyan", "blue"),
            conf.int = FALSE,    cumcensor = FALSE)
 
 
@@ -728,7 +726,7 @@ ggsurvplot(survfit(Surv(response_time, response) ~ class,
            title = paste0("Validation cohort \nnon-early platelet-count increasers"),
            ylab = "Cumulative incidence of response (× 100%)", xlab = "Days after admission",
            risk.table = TRUE, fun = "event", xlim = c(0, 30), break.time.by = 5, ylim = c(0, 1),
-           censor =FALSE, palette = c("red", "cyan", "blue"),
+           censor =FALSE, palette = c("red", "cyan"),
            conf.int = FALSE,    cumcensor = FALSE)
 
 
